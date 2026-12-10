@@ -18,8 +18,7 @@ public class BridgeScreen extends Activity {
         boolean dark=appliedTheme==2||(appliedTheme==0&&(getResources().getConfiguration().uiMode&Configuration.UI_MODE_NIGHT_MASK)==Configuration.UI_MODE_NIGHT_YES);
         setTheme(getResources().getIdentifier(dark?"RavenDark":"RavenLight","style",getPackageName()));
         super.onCreate(saved);ui=new SettingsUi(this);
-        getWindow().setStatusBarColor(ui.background);getWindow().setNavigationBarColor(ui.background);
-        getWindow().getDecorView().setSystemUiVisibility(ui.dark?0:View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        RavenShell.configureWindow(this, ui);
     }
     @Override protected void onResume(){super.onResume();if(appliedTheme!=getSharedPreferences("PickerActivity",MODE_PRIVATE).getInt("theme",0)||ui.accent!=(getSharedPreferences("PickerActivity",0).getInt("accentColor",0xff0070cc)|0xff000000))recreate();}
     @Override public void setContentView(View content){

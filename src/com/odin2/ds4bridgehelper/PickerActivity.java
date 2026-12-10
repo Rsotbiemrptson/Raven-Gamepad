@@ -55,10 +55,7 @@ public class PickerActivity extends ActivityGroup {
         super.onCreate(state);
         pendingPaneState=state==null?null:state.getBundle("pane_state");
         ui=new SettingsUi(this);foreground=ui.foreground;secondary=ui.secondary;background=ui.background;accent=ui.accent;
-        getWindow().setStatusBarColor(background);
-        getWindow().setNavigationBarColor(background);
-        getWindow().getDecorView().setSystemUiVisibility(dark ? 0 :
-                View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        RavenShell.configureWindow(this, ui);
         pm = getPackageManager();
         selected.addAll(readTargets());
         enabledOnly = state != null && state.getBoolean("enabled_only");

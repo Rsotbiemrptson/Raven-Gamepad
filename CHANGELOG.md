@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.17.3 - 2026-12-10
+
+- Extend the sidebar background behind the status and gesture-navigation bars.
+- Keep navigation buttons and page controls within safe system-bar insets.
+- Retain keyboard space for app-list search.
+
+
 ## 0.17.2 - 2026-11-07
 
 - Register the virtual controller on Odin 3 only while forwarding, so games outside the enabled list can use the built-in controller.

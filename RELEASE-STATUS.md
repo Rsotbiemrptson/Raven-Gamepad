@@ -1,6 +1,6 @@
 # Release status
 
-Current final: **Raven Gamepad 0.17.2**, version code **56**, dated 2026-11-07.
+Current final: **Raven Gamepad 0.17.3**, version code **63**, dated 2026-12-10.
 
 Odin 2 / Android 13 / Touch Mapping 2.0(20240724_155618) and Odin 3 / Android 15 / Touch Mapping 3.0(20260429_153600) passed Remote Play gameplay and automatic startup after reboot/first unlock. The user confirmed controls before and after reboot on both for 0.16.4. In 0.16.5, the updated app picker passed device tests on Odin 3.
 
@@ -15,3 +15,5 @@ On Odin 3, the v0.16.6 preview passed an in-place APK update and Remote Play gam
 The shared About layout was reviewed on Odin 3. The user confirmed that the dialog stays still when swiped.
 
 Odin 3 on-demand registration passed gameplay and reboot testing. Dead Cells and Super Meat Boy worked with their switches off, and Remote Play worked with its switch on.
+
+The edge-to-edge sidebar layout was reviewed and approved on Odin 3. Sidebar controls stay within system-bar safe insets. Touchpad work is retained separately as an experiment.
