@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.17.4 - 2026-12-11
+
+- Keep Accent Default as a draft until Apply; Cancel retains the previous color.
+- Match app-card backgrounds to the shared Raven light/dark palette.
+- Match the full License popup width to About and fix its summary separator.
+- Use the selected accent in component-removal and unsaved-mapping confirmations.
+- Keep the touchpad experiment separate from the stable app.
+
 ## 0.17.3 - 2026-12-10
 
 - Extend the sidebar background behind the status and gesture-navigation bars.

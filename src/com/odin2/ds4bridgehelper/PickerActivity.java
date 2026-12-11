@@ -198,7 +198,7 @@ public class PickerActivity extends ActivityGroup {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(dp(16), dp(8), dp(14), dp(8));
-        row.setBackground(ui.shape(ui.surface,18));row.setMinimumHeight(dp(64));container.addView(row,new FrameLayout.LayoutParams(-1,-2));
+        row.setBackground(ui.shape(ui.panel,18));row.setMinimumHeight(dp(64));container.addView(row,new FrameLayout.LayoutParams(-1,-2));
         ImageView icon = new ImageView(this);
         Drawable drawable = icons.get(choice.pkg);
         if (drawable == null && choice.app != null) {

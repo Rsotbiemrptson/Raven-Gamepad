@@ -29,10 +29,13 @@ final class AboutDialog {
         TextView slogan=text("Your controller. Your games.",16,ui.accentText);slogan.setGravity(Gravity.START);content.addView(slogan,new LinearLayout.LayoutParams(-1,-2));ui.space(content,8);
         content.addView(text("Virtual DualShock 4 controls for your handheld, with app selection and button mapping.",14,ui.foreground));ui.space(content,8);
         content.addView(text("Build date: "+BuildInfo.BUILD_DATE+"\nCreator: Rsotbiemrptson",13,ui.secondary));ui.space(content,8);
-        content.addView(text("Open source Â· GNU GPL v3 only",13,ui.secondary));
+        content.addView(text("Open source \u00b7 GNU GPL v3 only",13,ui.secondary));
         TextView license=text("License",14,ui.accentText);license.setPaintFlags(license.getPaintFlags()|Paint.UNDERLINE_TEXT_FLAG);license.setGravity(Gravity.CENTER_VERTICAL|Gravity.START);license.setMinHeight(ui.dp(44));license.setMinWidth(ui.dp(44));license.setFocusable(true);license.setOnClickListener(v->showLicense());content.addView(license,new LinearLayout.LayoutParams(-2,-2));
         AlertDialog dialog = builder().setTitle("About").setView(content)
                 .setPositiveButton("Close", null).show();
+        sizeDialog(dialog);
+    }
+    private void sizeDialog(AlertDialog dialog){
         int screenWidth = activity.getResources().getDisplayMetrics().widthPixels;
         int width = Math.min(ui.dp(480), screenWidth - ui.dp(40));
         dialog.getWindow().setLayout(width, WindowManager.LayoutParams.WRAP_CONTENT);
@@ -40,7 +43,8 @@ final class AboutDialog {
     private void showLicense(){
         try(InputStream in=activity.getAssets().open("LICENSE.txt")){
             ByteArrayOutputStream out=new ByteArrayOutputStream();byte[] bytes=new byte[4096];int n;while((n=in.read(bytes))!=-1)out.write(bytes,0,n);
-            builder().setTitle("GNU GPL v3 only").setMessage(new String(out.toByteArray(),StandardCharsets.UTF_8)).setPositiveButton("Close",null).show();
+            AlertDialog dialog=builder().setTitle("GNU GPL v3 only").setMessage(new String(out.toByteArray(),StandardCharsets.UTF_8)).setPositiveButton("Close",null).show();
+            sizeDialog(dialog);
         }catch(Exception e){Toast.makeText(activity,"License text could not be opened",Toast.LENGTH_LONG).show();}
     }
 }

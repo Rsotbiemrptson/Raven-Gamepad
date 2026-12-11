@@ -267,7 +267,7 @@ public final class MappingActivity extends BridgeScreen implements InputManager.
     @Override protected void navigateAway(Runnable action){
         if(busy){Toast.makeText(this,"Wait for the operation to finish",Toast.LENGTH_SHORT).show();return;}
         if(!dirty){super.navigateAway(action);return;}
-        new AlertDialog.Builder(this).setTitle("Unsaved mapping").setMessage("Discard these edits and leave this page?").setNegativeButton("Keep editing",null).setPositiveButton("Discard",(d,w)->{dirty=false;action.run();}).show();
+        ui.dialog().setTitle("Unsaved mapping").setMessage("Discard these edits and leave this page?").setNegativeButton("Keep editing",null).setPositiveButton("Discard",(d,w)->{dirty=false;action.run();}).show();
     }
     private void write(File target,String text)throws IOException{
         File temp=new File(target.getParentFile(),target.getName()+".tmp");
