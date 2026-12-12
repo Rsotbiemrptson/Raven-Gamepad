@@ -29,7 +29,7 @@ public class PickerActivity extends ActivityGroup {
     private int appliedTheme;
     private SettingsUi ui;
     private ListView list;
-    private PopupMenu optionsPopup;
+    private PopupWindow optionsPopup;
     private FrameLayout pane;
     private View appsPage,shellRoot;
     private TextView paneTitle;
@@ -63,6 +63,7 @@ public class PickerActivity extends ActivityGroup {
         loadChoices();
         if (state != null) search.setText(state.getString("query", ""));
         filterChoices();
+        if(state!=null&&state.containsKey("app_list_position"))list.onRestoreInstanceState(state.getParcelable("app_list_position"));
         if(state!=null){String section=state.getString("pane","");for(Class<?> type:new Class<?>[]{AppearanceActivity.class,BridgeActivity.class,MappingActivity.class,DiagnosticsActivity.class})if(type.getName().equals(section)){openPane(type);break;}}
         else if(getIntent().getBooleanExtra("open_settings",false))openPane(AppearanceActivity.class);
     }
@@ -70,6 +71,7 @@ public class PickerActivity extends ActivityGroup {
     @Override protected void onSaveInstanceState(Bundle outState) {
         outState.putBoolean("enabled_only", enabledOnly);
         outState.putString("query", search.getText().toString());
+        if(list!=null)outState.putParcelable("app_list_position",list.onSaveInstanceState());
         outState.putString("pane",activeType.getName());
         if(activeChild!=null)outState.putBundle("pane_state",activeChild.savePaneState());
         super.onSaveInstanceState(outState);
@@ -82,10 +84,10 @@ public class PickerActivity extends ActivityGroup {
         page.setBackgroundColor(background);
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setPadding(dp(22), dp(10), dp(22), dp(4));header.setBackgroundColor(background);
+        header.setPadding(dp(22), dp(16), dp(22), dp(4));header.setBackgroundColor(background);
         boolean wide=getResources().getConfiguration().orientation==Configuration.ORIENTATION_LANDSCAPE;
-        if(!wide)header.addView(ui.logo(),new LinearLayout.LayoutParams(dp(42),dp(42)));
-        LinearLayout names=ui.column();names.setPadding(wide?0:dp(10),0,0,0);if(!wide){TextView brand=ui.note("Raven Gamepad");brand.setPadding(0,0,0,0);names.addView(brand);}
+
+        LinearLayout names=ui.column();
         TextView title=ui.heading(enabledOnly ? "Enabled" : "Apps");paneTitle=title;title.setPadding(0,0,0,0);names.addView(title);header.addView(names,new LinearLayout.LayoutParams(0,-2,1));
         Button more=ui.overflow();more.setOnClickListener(v->showOptions(more));header.addView(more,new LinearLayout.LayoutParams(dp(48),dp(44)));
         LinearLayout content=ui.column();content.setPadding(dp(22),dp(4),dp(22),dp(12));page.addView(content,new LinearLayout.LayoutParams(-1,0,1));
@@ -105,14 +107,16 @@ public class PickerActivity extends ActivityGroup {
         systemApps.setText("System apps");
         systemApps.setTextColor(foreground);
         systemApps.setTextSize(12);
-        systemApps.setSwitchPadding(dp(6));
+        systemApps.setSwitchPadding(dp(8));
+        systemApps.setBackground(ui.shape(ui.surface,24));
+        systemApps.setPadding(dp(12),dp(6),dp(12),dp(6));
         systemApps.setContentDescription("Show system apps");
         systemApps.setChecked(getPreferences(MODE_PRIVATE).getBoolean("show_system", false));
         systemApps.setOnCheckedChangeListener((button, show) -> {
             getPreferences(MODE_PRIVATE).edit().putBoolean("show_system", show).apply();
             filterChoices();
         });
-        LinearLayout.LayoutParams toggleParams = new LinearLayout.LayoutParams(-2, dp(48));
+        LinearLayout.LayoutParams toggleParams = new LinearLayout.LayoutParams(-2, dp(44));
         toggleParams.setMarginStart(dp(8));
         controls.addView(systemApps, toggleParams);
         content.addView(controls);
@@ -164,7 +168,7 @@ public class PickerActivity extends ActivityGroup {
         if (activeType != PickerActivity.class) swapPane(PickerActivity.class);
         paneTitle.setText(enabledOnly ? "Enabled" : "Apps");
         filterChoices();
-        list.setSelection(0);
+
         RavenShell.select(shellRoot, ui, PickerActivity.class);
     }
 
@@ -198,7 +202,7 @@ public class PickerActivity extends ActivityGroup {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(dp(16), dp(8), dp(14), dp(8));
-        row.setBackground(ui.shape(ui.panel,18));row.setMinimumHeight(dp(64));container.addView(row,new FrameLayout.LayoutParams(-1,-2));
+        row.setBackground(ui.shape(ui.surface,18));row.setMinimumHeight(dp(64));container.addView(row,new FrameLayout.LayoutParams(-1,-2));
         ImageView icon = new ImageView(this);
         Drawable drawable = icons.get(choice.pkg);
         if (drawable == null && choice.app != null) {
@@ -229,30 +233,9 @@ public class PickerActivity extends ActivityGroup {
         return container;
     }
 
-    private Switch accentSwitch() {
-        Switch toggle = new Switch(this);
-        int[][] states = {{android.R.attr.state_checked}, {}};
-        toggle.setThumbTintList(new android.content.res.ColorStateList(
-                states, new int[]{accent, secondary}));
-        toggle.setTrackTintList(new android.content.res.ColorStateList(
-                states, new int[]{accent, secondary}));
-        return toggle;
-    }
-
-    private void showOptions(View anchor) {
-        PopupMenu popup = new PopupMenu(this, anchor);
-        optionsPopup=popup;
-        Menu menu = popup.getMenu();
-        menu.add(0,6,1,"Settings");
-        menu.add(0,7,2,"About");
-        menu.add(0,8,3,"Report an issue");
-        popup.setOnMenuItemClickListener(item -> {
-            if (item.getItemId()==6)openPane(AppearanceActivity.class);
-            else if (item.getItemId()==7)AboutDialog.show(this);
-            else if (item.getItemId()==8)IssueReport.open(this, ui);
-            return true;
-        });
-        popup.show();
+    private Switch accentSwitch(){Switch toggle=new Switch(this);ui.styleToggle(toggle);return toggle;}
+    private void showOptions(View anchor){
+        optionsPopup=ui.showMenu(anchor,index->{if(index==0)openPane(AppearanceActivity.class);else if(index==1)AboutDialog.show(this);else IssueReport.open(this,ui);});
     }
 
     private int dp(int value) {

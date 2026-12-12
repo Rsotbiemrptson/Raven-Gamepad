@@ -6,7 +6,7 @@
 
 Virtual DualShock 4 controls for your handheld, with app selection, controller mapping and diagnostics in one APK.
 
-**Current release: 0.17.4** · Package: `com.odin2.ds4bridgehelper` · Version code: `65` · License: **GPL-3.0-only**
+**Current release: 0.17.5** · Package: `com.odin2.ds4bridgehelper` · Version code: `71` · License: **GPL-3.0-only**
 
 Previously named DS4 Bridge; the package and signing identity remain unchanged, so the official APK can update an existing installation.
 
@@ -28,7 +28,7 @@ Previously named DS4 Bridge; the package and signing identity remain unchanged, 
 
 The standalone bridge was tested on Odin 2 stock 1.0.0.318 / Android 13 and a stock-318-based custom build. Odin 2 tests confirmed Remote Play buttons, D-pad, both sticks and triggers worked in-game before and after reboot; automatic bridge startup after first unlock was observed without opening Raven Gamepad.
 
-Known Odin 2 and inspected Odin 3 Touch Mapping interfaces are detected automatically. Odin 3 / Android 15 with Touch Mapping `3.0(20260429_153600)` passed Remote Play gameplay and automatic startup after reboot/first unlock. The older inspected Odin 3 mapping version remains untested on hardware. The inspected Retroid Pocket 6 integration has read-only diagnostics only: component setup, bridge startup and exclusion changes remain disabled. Unknown mapping versions are reported rather than sent guessed commands. See [Compatibility](docs/USAGE.md#compatibility).
+Known Odin 2 and inspected Odin 3 Touch Mapping interfaces are detected automatically. Odin 3 / Android 15 with Touch Mapping `3.0(20260429_153600)` passed Remote Play gameplay and automatic startup after reboot/first unlock. Raven firmware mapping `3.0-raven.197.correction-api.1` also passed controls and automatic startup after reboot on Odin 3. The older inspected Odin 3 mapping version remains untested on hardware. The inspected Retroid Pocket 6 integration has read-only diagnostics only: component setup, bridge startup and exclusion changes remain disabled. Unknown mapping versions are reported rather than sent guessed commands. See [Compatibility](docs/USAGE.md#compatibility).
 
 This is **not an ordinary unprivileged APK**. On the tested Odin 2 and Odin 3, AYN's `PServerBinder` service provides permitted root execution, Linux input access and `/dev/uinput`; no Magisk installation or firmware flash was required. A similarly named Run as root option or the same processor on another device does not establish compatibility. Android API 26 is the declared minimum, not a claim that every Android 8+ device works.
 
@@ -55,7 +55,7 @@ The app uses Java and Android framework APIs plus a small native C bridge, witho
 - GitHub Releases contains the signed APK, source archive and SHA-256 checksums.
 - `docs/`: install, removal, usage, build, architecture and validation notes.
 
-See [Architecture](docs/ARCHITECTURE.md) and [Release status](RELEASE-STATUS.md). Source corresponding to the official APK is available at the `v0.17.4` tag.
+See [Architecture](docs/ARCHITECTURE.md) and [Release status](RELEASE-STATUS.md). Source corresponding to the official APK is available at the `v0.17.5` tag.
 
 ## License and contributions
 

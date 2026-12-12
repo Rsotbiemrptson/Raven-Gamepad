@@ -1,5 +1,15 @@
 # Testing
 
+## 0.17.5 acceptance — 2026-12-12
+
+The owner accepted 0.17.5-test5 (code 70) on Odin 3 / Android 15 / Raven firmware 1.0.0.197 with mapping 3.0-raven.197.correction-api.1. All Remote Play controls worked before and after reboot. Without opening Gamepad after unlock, startup logs confirmed the boot launcher and verified mapping exclusion; the supervisor and managed native bridge were running. Opening Remote Play created Raven Gamepad with Sony 054c:09cc identity. Startup was enabled, Xbox physical mode was selected, and Remote Play was the selected target.
+
+The final 0.17.5 (code 71) was installed in place. Every ZIP payload entry except AndroidManifest.xml and signature metadata is byte-identical to the accepted test APK. The bridge PID survived this update. No test suffix remains. This is equivalence-based gameplay acceptance plus a final-install smoke check, not a second full final-version gameplay run.
+
+The candidate passed 94 scoped UI assertions covering Light/Dark and portrait/landscape, restored tracks including disabled samples, themed System apps background, sidebar/card dimensions, About/license geometry and outside dismissal, RGB validation and draft/apply behavior. Original appearance preferences and controller/profile/targets files were restored and checked. Host adapter tests passed 33 checks, including existing profiles, Raven-version transitions, unknown versions and endpoint separation. This is not a claim that every shared visual requirement or every device has been retested.
+
+Odin 2 has prior hardware acceptance; this release was not re-run on Odin 2. Retroid remains diagnostic-only. Stock-mode Quick Settings writes remain Odin 2-only. Touchpad work remains paused and is absent from this release. Raw device logs and identifying screenshots are not public release assets.
+
 ## 0.16.4 hardware acceptance - 2026-11-05
 
 The same signed preview APK passed Remote Play gameplay and automatic startup after reboot/first unlock on Odin 2 / Android 13 / Touch Mapping 2.0(20240724_155618), and Odin 3 / Android 15 / Touch Mapping 3.0(20260429_153600). The user tested face buttons, D-pad, both sticks, shoulders and triggers. Native startup and the virtual Sony controller were observed after unlocking without opening the app. The user confirmed controls worked afterward on both devices.
@@ -46,7 +56,7 @@ Automated UI checks preserved app selection, mapping files, startup setting and 
 
 ## Hardware limits
 
-Odin 3 has an inspected adapter but no hardware acceptance. Retroid Pocket 6 has only pinned read-only diagnostics and still needs hardware testing; component setup/start/exclusion writes remain disabled. RP5 and other manufacturers/versions are not claimed supported. See [Usage](USAGE.md#compatibility).
+Odin 3 has hardware acceptance on the pinned April 2026 stock mapping and the Raven 197 mapping version; the older November 2025 mapping remains inspection-only. Retroid Pocket 6 has only pinned read-only diagnostics and still needs hardware testing; component setup/start/exclusion writes remain disabled. RP5 and other manufacturers/versions are not claimed supported. See [Usage](USAGE.md#compatibility).
 
 ## Future release checks
 

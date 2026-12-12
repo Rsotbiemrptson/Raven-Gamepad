@@ -28,7 +28,8 @@ final class MappingIntegration {
         if(!saved.isEmpty()){
             MappingProfiles.Profile p=MappingProfiles.byId(saved);
             if(p==null||!installed(c,p))throw new IllegalStateException("Saved mapping integration is unavailable; no fallback used for cleanup safety.");
-            if(!p.supportsVersion(version(c,p)))throw new IllegalStateException("Saved mapping integration has an unverified version.");
+            p=MappingProfiles.forSavedVersion(p,version(c,p));
+            if(p==null)throw new IllegalStateException("Saved mapping integration has an unverified version.");
             return p;
         }
         for(MappingProfiles.Profile p:MappingProfiles.SUPPORTED)if(installed(c,p)&&p.supportsVersion(version(c,p)))return p;

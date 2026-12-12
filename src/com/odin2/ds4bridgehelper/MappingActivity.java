@@ -41,7 +41,7 @@ public final class MappingActivity extends BridgeScreen implements InputManager.
         super.onCreate(saved);
         pendingState=saved;if(saved!=null&&saved.containsKey("collapsed_sections"))collapsedSections.addAll(saved.getStringArrayList("collapsed_sections"));
         boolean wide=getResources().getConfiguration().orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE;
-        LinearLayout page=ui.column();page.setPadding(ui.dp(16),ui.dp(6),ui.dp(16),ui.dp(6));
+        LinearLayout page=ui.column();page.setPadding(ui.dp(22),ui.dp(16),ui.dp(22),ui.dp(12));
         TextView title=ui.heading("Controller mapping");controllerHeading=ui.note("No Controller Selected");
         if(wide){LinearLayout header=new LinearLayout(this);header.setGravity(Gravity.CENTER_VERTICAL);ui.equal(header,title);ui.equal(header,controllerHeading);page.addView(header);}else{page.addView(title);page.addView(controllerHeading);}
         chooser=new Spinner(this);page.addView(chooser);
@@ -64,7 +64,7 @@ public final class MappingActivity extends BridgeScreen implements InputManager.
         LinearLayout.LayoutParams captureParams=wide?new LinearLayout.LayoutParams(0,-1,1):new LinearLayout.LayoutParams(-1,-2);captureParams.setMargins(wide?ui.dp(10):0,wide?0:ui.dp(8),0,0);editor.addView(capturePane,captureParams);
         page.addView(editor,new LinearLayout.LayoutParams(-1,0,1));
         status=ui.note("Changes are applied when you save and restart the bridge.");page.addView(status);
-        LinearLayout footer=new LinearLayout(this);resetButton=ui.button("Reset mapping",false);saveButton=ui.button("Save and restart bridge",true);ui.equal(footer,resetButton);ui.equal(footer,saveButton);page.addView(footer);
+        LinearLayout footer=new LinearLayout(this);resetButton=ui.button("Reset mapping",false);saveButton=ui.button("Save and restart",true);ui.equal(footer,resetButton);ui.equal(footer,saveButton);page.addView(footer);
         resetButton.getLayoutParams().height=ui.dp(44);saveButton.getLayoutParams().height=ui.dp(44);
         saveButton.setOnClickListener(v->saveAndRestart());
         resetButton.setOnClickListener(v->{if(selected==null||busy)return;cancelLearning();keys.clear();axes.clear();inverted.clear();defaults();dirty=true;render();status.setText("Defaults restored in the editor. Save and restart to apply them.");});
@@ -225,7 +225,7 @@ public final class MappingActivity extends BridgeScreen implements InputManager.
     }
     private void axisOptions(int target){
         if(selected==null||busy)return;
-        CheckBox invert=new CheckBox(this);invert.setText("Invert axis");invert.setChecked(inverted.contains(target));
+        Switch invert=new Switch(this);ui.styleToggle(invert);invert.setText("Invert axis");invert.setChecked(inverted.contains(target));
         AlertDialog popup=ui.dialog().setTitle("Axis settings").setView(invert).setPositiveButton("Save",(d,w)->{
             if(invert.isChecked())inverted.add(target);else inverted.remove(target);dirty=true;render();
         }).setNeutralButton("Clear",(d,w)->{axes.remove(target);inverted.remove(target);dirty=true;render();}).setNegativeButton("Cancel",null).create();popup.show();Button cancel=popup.getButton(AlertDialog.BUTTON_NEGATIVE);cancel.setBackground(ui.shape(ui.accent,24));cancel.setTextColor(AppearanceColors.ink(ui.accent));cancel.setAllCaps(false);

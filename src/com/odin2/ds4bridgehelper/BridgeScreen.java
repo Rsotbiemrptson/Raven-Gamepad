@@ -30,8 +30,8 @@ public class BridgeScreen extends Activity {
         LinearLayout shell=ui.column();shell.setBackgroundColor(ui.background);
         LinearLayout header=new LinearLayout(this);header.setGravity(Gravity.CENTER_VERTICAL);header.setPadding(ui.dp(12),ui.dp(4),ui.dp(16),ui.dp(4));header.setTag("raven-header");
         boolean wide=getResources().getConfiguration().orientation==Configuration.ORIENTATION_LANDSCAPE;
-        if(!wide)header.addView(ui.logo(),new LinearLayout.LayoutParams(ui.dp(36),ui.dp(36)));
-        TextView brand=ui.text(wide?"Settings":"Raven Gamepad",25);brand.setTypeface(null,android.graphics.Typeface.BOLD);brand.setPadding(ui.dp(10),0,0,0);header.addView(brand,new LinearLayout.LayoutParams(0,-2,1));
+
+        TextView brand=ui.text("Settings",25);brand.setTypeface(null,android.graphics.Typeface.BOLD);brand.setPadding(ui.dp(10),0,0,0);header.addView(brand,new LinearLayout.LayoutParams(0,-2,1));
         Button menu=ui.overflow();menu.setOnClickListener(v->showOptions(menu));header.addView(menu,new LinearLayout.LayoutParams(ui.dp(48),ui.dp(44)));
         shell.addView(header,new LinearLayout.LayoutParams(-1,ui.dp(52)));shell.addView(content,new LinearLayout.LayoutParams(-1,0,1));
         super.setContentView(RavenShell.wrap(this,ui,shell,this instanceof BridgeActivity?0:this instanceof MappingActivity?1:this instanceof DiagnosticsActivity?2:3,target->navigateAway(()->{
@@ -42,26 +42,10 @@ public class BridgeScreen extends Activity {
         if(!(parent instanceof ViewGroup))return false;ViewGroup group=(ViewGroup)parent;
         for(int i=0;i<group.getChildCount();i++){View child=group.getChildAt(i);if(child instanceof TextView&&!(child instanceof Button)){String title=((TextView)child).getText().toString();if(title.equals("Appearance")||title.equals("Bridge controls")||title.equals("Controller mapping")||title.equals("Diagnostics")){group.removeViewAt(i);return true;}}if(removePaneHeading(child))return true;}return false;
     }
-    private void showOptions(View anchor){
-        PopupMenu popup = new PopupMenu(this, anchor);
-        popup.getMenu().add("Settings").setOnMenuItemClickListener(item -> {
-            if (!(this instanceof AppearanceActivity)) navigateAway(() -> {
-                startActivity(new Intent(this, AppearanceActivity.class)
-                        .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
-                finish();
-            });
-            return true;
-        });
-        popup.getMenu().add("About").setOnMenuItemClickListener(item -> {
-            AboutDialog.show(this);
-            return true;
-        });
-        popup.getMenu().add("Report an issue").setOnMenuItemClickListener(item -> {
-            IssueReport.open(this, ui);
-            return true;
-        });
-        popup.show();
-    }
+    private void showOptions(View anchor){ui.showMenu(anchor,index->{
+        if(index==0&&!(this instanceof AppearanceActivity))navigateAway(()->{startActivity(new Intent(this,AppearanceActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP));finish();});
+        else if(index==1)AboutDialog.show(this);else if(index==2)IssueReport.open(this,ui);
+    });}
     protected void navigateAway(Runnable action){action.run();}
     @Override public void recreate(){if(getParent() instanceof PickerActivity)getParent().recreate();else super.recreate();}
     @Override public void onBackPressed(){if(getParent() instanceof PickerActivity)((PickerActivity)getParent()).openPane(PickerActivity.class);else navigateAway(this::finish);}

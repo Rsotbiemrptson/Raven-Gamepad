@@ -18,7 +18,7 @@ final class SettingsUi {
         this.activity=activity;int mode=activity.getSharedPreferences("PickerActivity",0).getInt("theme",0);
         dark=mode==2||(mode==0&&(activity.getResources().getConfiguration().uiMode&Configuration.UI_MODE_NIGHT_MASK)==Configuration.UI_MODE_NIGHT_YES);
         background=Color.parseColor(dark?"#131519":"#F5F5F8");surface=Color.parseColor(dark?"#1F2228":"#E9EAF0");panel=Color.parseColor(dark?"#272B32":"#FFFFFF");
-        foreground=Color.parseColor(dark?"#F1F2F6":"#20232B");secondary=Color.parseColor(dark?"#A9B0BC":"#586171");accent=activity.getSharedPreferences("PickerActivity",0).getInt("accentColor",0xff0070cc)|0xff000000;accentText=AppearanceColors.readable(accent,panel);
+        foreground=Color.parseColor(dark?"#F1F2F6":"#20232B");secondary=Color.parseColor(dark?"#A9B0BC":"#586171");accent=activity.getSharedPreferences("PickerActivity",0).getInt("accentColor",0xff0070cc)|0xff000000;accentText=AppearanceColors.readable(accent,surface);
     }
     int dp(int value){return Math.round(value*activity.getResources().getDisplayMetrics().density);}
     LinearLayout column(){LinearLayout view=new LinearLayout(activity);view.setOrientation(1);return view;}
@@ -26,13 +26,13 @@ final class SettingsUi {
     TextView heading(String value){TextView view=text(value,25);view.setTypeface(null,Typeface.BOLD);return view;}
     TextView note(String value){TextView view=text(value,13);view.setTextColor(secondary);return view;}
     GradientDrawable shape(int color,int radius){GradientDrawable drawable=new GradientDrawable();drawable.setColor(color);drawable.setCornerRadius(dp(radius));return drawable;}
-    GradientDrawable background(boolean selected){int base=panel;if(selected)base=Color.rgb(Math.round(Color.red(panel)*.83f+Color.red(accent)*.17f),Math.round(Color.green(panel)*.83f+Color.green(accent)*.17f),Math.round(Color.blue(panel)*.83f+Color.blue(accent)*.17f));GradientDrawable drawable=shape(base,18);if(selected)drawable.setStroke(dp(1),accent);return drawable;}
-    LinearLayout card(){LinearLayout view=column();view.setPadding(dp(14),dp(10),dp(14),dp(10));view.setBackground(background(false));return view;}
-    Button button(String value,boolean primary){Button view=new Button(activity);view.setText(value);view.setAllCaps(false);view.setTextSize(14);view.setMinHeight(dp(44));view.setMinWidth(0);view.setMinimumWidth(0);view.setStateListAnimator(null);view.setElevation(0);view.setPadding(dp(14),dp(8),dp(14),dp(8));view.setTextColor(primary?AppearanceColors.ink(accent):foreground);view.setBackgroundTintList(null);view.setBackground(shape(primary?accent:panel,24));return view;}
+    GradientDrawable background(boolean selected){int base=surface;if(selected)base=Color.rgb(Math.round(Color.red(surface)*.83f+Color.red(accent)*.17f),Math.round(Color.green(surface)*.83f+Color.green(accent)*.17f),Math.round(Color.blue(surface)*.83f+Color.blue(accent)*.17f));GradientDrawable drawable=shape(base,18);if(selected)drawable.setStroke(dp(1),accent);return drawable;}
+    LinearLayout card(){LinearLayout view=column();view.setPadding(dp(18),dp(14),dp(18),dp(14));view.setBackground(background(false));return view;}
+    Button button(String value,boolean primary){Button view=new Button(activity);view.setText(value);view.setAllCaps(false);view.setTextSize(14);view.setMinHeight(dp(44));view.setMinWidth(0);view.setMinimumWidth(0);view.setStateListAnimator(null);view.setElevation(0);view.setPadding(dp(16),dp(9),dp(16),dp(9));view.setTextColor(primary?AppearanceColors.ink(accent):foreground);view.setBackgroundTintList(null);view.setBackground(shape(primary?accent:panel,24));return view;}
     Button overflow(){
         Button button=new Button(activity){final android.graphics.Paint paint=new android.graphics.Paint(3);
             @Override protected void onDraw(android.graphics.Canvas canvas){super.onDraw(canvas);paint.setColor(foreground);float x=getWidth()/2f,y=getHeight()/2f;for(int i=-1;i<=1;i++)canvas.drawCircle(x,y+i*dp(6),dp(2),paint);}};
-        button.setText("");button.setPadding(0,0,0,0);button.setMinWidth(0);button.setMinimumWidth(0);button.setMinHeight(0);button.setMinimumHeight(0);button.setStateListAnimator(null);button.setBackgroundTintList(null);button.setBackground(shape(panel,24));button.setContentDescription("More options");return button;
+        button.setText("");button.setPadding(0,0,0,0);button.setMinWidth(0);button.setMinimumWidth(0);button.setMinHeight(0);button.setMinimumHeight(0);button.setStateListAnimator(null);button.setBackgroundTintList(null);button.setBackground(shape(surface,24));button.setContentDescription("More options");return button;
     }
     View sectionHeader(String label,LinearLayout body,boolean expanded,Runnable changed){
         LinearLayout header=new LinearLayout(activity);header.setGravity(Gravity.CENTER_VERTICAL);header.setMinimumHeight(dp(48));
@@ -42,7 +42,21 @@ final class SettingsUi {
         body.setVisibility(expanded?View.VISIBLE:View.GONE);header.setContentDescription((expanded?"Collapse ":"Expand ")+label);header.setFocusable(true);header.setClickable(true);
         header.setOnClickListener(v->{boolean show=body.getVisibility()!=View.VISIBLE;body.setVisibility(show?View.VISIBLE:View.GONE);header.setContentDescription((show?"Collapse ":"Expand ")+label);chevron.invalidate();if(changed!=null)changed.run();});return header;
     }
-    android.app.AlertDialog.Builder dialog(){return new android.app.AlertDialog.Builder(activity,activity.getResources().getIdentifier(dark?"RavenAboutDark":"RavenAboutLight","style",activity.getPackageName())){@Override public android.app.AlertDialog create(){android.app.AlertDialog result=super.create();result.setOnShowListener(d->{for(int which:new int[]{-1,-2,-3}){Button b=result.getButton(which);if(b!=null)b.setTextColor(accentText);}});return result;}};}
+    GradientDrawable popupSurface(){GradientDrawable shape=shape(surface,22);shape.setStroke(dp(1),accent);return shape;}
+    void styleToggle(Switch toggle){
+        android.graphics.drawable.StateListDrawable thumb=new android.graphics.drawable.StateListDrawable();
+        GradientDrawable on=shape(accent,24),off=shape(panel,24);on.setSize(dp(24),dp(24));off.setSize(dp(24),dp(24));
+        thumb.addState(new int[]{android.R.attr.state_checked},on);thumb.addState(new int[]{},off);
+        toggle.setThumbTintList(null);toggle.setTrackTintList(new ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[]{}},new int[]{accent,secondary}));toggle.setThumbDrawable(thumb);toggle.setSplitTrack(false);toggle.setSwitchMinWidth(dp(48));toggle.setSwitchPadding(dp(8));toggle.setTextColor(foreground);toggle.setTextSize(14);toggle.setMinimumHeight(dp(44));
+    }
+    PopupWindow showMenu(View anchor,java.util.function.IntConsumer action){
+        LinearLayout rows=column();rows.setPadding(dp(1),dp(6),dp(1),dp(6));
+        PopupWindow popup=new PopupWindow(rows,dp(208),ViewGroup.LayoutParams.WRAP_CONTENT,true);popup.setBackgroundDrawable(popupSurface());popup.setOutsideTouchable(true);popup.setElevation(dp(8));
+        String[] labels={"Settings","About","Report an issue"};
+        for(int i=0;i<labels.length;i++){final int index=i;TextView item=text(labels[i],14);item.setPadding(dp(16),0,dp(16),0);item.setGravity(Gravity.CENTER_VERTICAL);item.setTextColor(foreground);item.setFocusable(true);item.setClickable(true);item.setOnClickListener(v->{popup.dismiss();action.accept(index);});rows.addView(item,new LinearLayout.LayoutParams(-1,dp(48)));}
+        popup.showAsDropDown(anchor,0,dp(4),Gravity.RIGHT);return popup;
+    }
+    android.app.AlertDialog.Builder dialog(){return new android.app.AlertDialog.Builder(activity,activity.getResources().getIdentifier(dark?"RavenAboutDark":"RavenAboutLight","style",activity.getPackageName())){@Override public android.app.AlertDialog create(){android.app.AlertDialog result=super.create();result.setCanceledOnTouchOutside(true);result.setOnShowListener(d->{result.getWindow().setBackgroundDrawable(popupSurface());for(int which:new int[]{-1,-2,-3}){Button b=result.getButton(which);if(b!=null)b.setTextColor(accentText);}});return result;}};}
     ImageView logo(){ImageView view=new ImageView(activity);view.setImageDrawable(activity.getApplicationInfo().loadIcon(activity.getPackageManager()));view.setBackground(shape(0xff1f2228,10));view.setContentDescription("Raven Gamepad icon");view.setScaleType(ImageView.ScaleType.FIT_CENTER);view.setClipToOutline(true);view.setOutlineProvider(new ViewOutlineProvider(){@Override public void getOutline(View v,android.graphics.Outline outline){outline.setRoundRect(0,0,v.getWidth(),v.getHeight(),v.getWidth()*.24f);}});return view;}
     private static double channel(int c){double n=c/255.0;return n<=0.04045?n/12.92:Math.pow((n+.055)/1.055,2.4);}
     private static double luminance(int c){return .2126*channel((c>>16)&255)+.7152*channel((c>>8)&255)+.0722*channel(c&255);}

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.17.5 - 2026-12-12
+
+- Match the December Raven visual standard: full-height sidebar in both orientations, shared card surfaces, rounded overflow menu and compact About/license layouts.
+- Restore visible themed toggle tracks and retain accent thumbs; give System apps its own rounded background.
+- Add Dark mode plus Follow system, RGB numeric fields and the approved five-other-app color presets plus shared cyan.
+- Keep picker edits as drafts until Apply, and preserve list/navigation state.
+- Support the verified Raven 197 touch-mapping build alongside existing Odin 2 and stock Odin 3 profiles, including known-version updates on a saved endpoint.
+- Verify Remote Play controls and automatic startup after reboot on Odin 3. Keep the touchpad experiment separate.
+
 ## 0.17.4 - 2026-12-11
 
 - Keep Accent Default as a draft until Apply; Cancel retains the previous color.

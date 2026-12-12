@@ -8,7 +8,7 @@ Apps and Enabled are the main tabs. Settings reveals Appearance, Bridge controls
 
 ## Appearance
 
-Choose Follow system, Light or Dark. Accent color opens a hue/saturation wheel, RGB sliders, hex input and six circular presets: orange/red/green for the other Raven apps, then purple/yellow/white. **Apply** saves, **Cancel** preserves the saved color, and **Default** restores Gamepad blue `#0070CC`. Text contrast adjusts for readability. Sidebar/card colors follow Raven Backup; the icon has a solid background.
+Use the Dark mode switch or check Follow system to disable manual theme selection. Accent color opens a hue/saturation wheel, RGB sliders and numeric fields, hex input and six presets: Backup green, App Control red, System Control orange, Boot Animation gold, Stick Control purple, and reserved cyan `#00BCD4`. **Apply** saves, **Cancel** preserves the saved color, and **Default** previews Gamepad blue `#0070CC` until Apply. Text contrast adjusts for readability. Sidebar/card colors follow Raven Backup; the icon has a solid background.
 
 ## Bridge controls
 
@@ -42,7 +42,7 @@ Diagnostics shows the selected physical controller and live inputs. Technical de
 ## Compatibility
 
 - **Odin 2:** stock 318/Android 13 and a stock-318-based custom build have hardware testing. Odin/Xbox modes are supported by the existing mapping logic; the latest UI/reboot acceptance ran on the connected Odin 2.
-- **Odin 3:** Android 15 with `com.odin.mapping` version `3.0(20260429_153600)` passed gameplay and automatic startup after reboot. The older inspected `3.0(20251128_112846)` adapter remains available but is not hardware-tested. Unknown versions are blocked. Quick Settings stock-mode switching remains Odin 2 only.
+- **Odin 3:** Android 15 with `com.odin.mapping` version `3.0(20260429_153600)` passed gameplay and automatic startup after reboot. The older inspected `3.0(20251128_112846)` adapter remains available but is not hardware-tested. The Raven firmware mapping version `3.0-raven.197.correction-api.1` also passed hardware testing. Saved integration ownership can follow a recognized version change on the same verified endpoint; unknown versions remain blocked. Quick Settings stock-mode switching remains Odin 2 only.
 - **Retroid Pocket 6:** inspected `com.rp.mapping` version `3.0(20260615_164638)` has a pinned read-only diagnostic path. Bridging, setup and exclusion writes remain disabled pending hardware testing.
 - Other models, firmware variants and unknown interfaces are not claimed supported. The same CPU, service name or Run as root option is not sufficient evidence.
 

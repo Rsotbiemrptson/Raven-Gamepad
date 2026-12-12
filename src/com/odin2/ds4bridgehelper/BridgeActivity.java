@@ -18,14 +18,14 @@ public final class BridgeActivity extends BridgeScreen {
     interface Work { String run() throws Exception; }
     @Override public void onCreate(Bundle saved){
         saved=restorePaneState(saved);
-        super.onCreate(saved);LinearLayout page=ui.column();page.setPadding(ui.dp(18),ui.dp(4),ui.dp(18),ui.dp(6));
+        super.onCreate(saved);LinearLayout page=ui.column();page.setPadding(ui.dp(22),ui.dp(16),ui.dp(22),ui.dp(12));
         page.addView(ui.heading("Bridge controls"));ui.space(page,4);
         LinearLayout card=ui.card();page.addView(card);stateLabel=ui.text("Status: Checking...",18);card.addView(stateLabel);
         LinearLayout actions=new LinearLayout(this);card.addView(actions);
         startButton=ui.button("Start",true);stopButton=ui.button("Stop",false);restartButton=ui.button("Restart",false);
         ui.equal(actions,startButton);ui.equal(actions,stopButton);ui.equal(actions,restartButton);
         startButton.setOnClickListener(v->run(AppRuntime::startAndWait));stopButton.setOnClickListener(v->run(AppRuntime::stopAndWait));restartButton.setOnClickListener(v->run(AppRuntime::restartAndWait));
-        Switch boot=new Switch(this);boot.setText("Start bridge after reboot");boot.setTextColor(ui.foreground);boot.setTextSize(14);boot.setMinHeight(ui.dp(42));boot.setChecked(BootStarter.isEnabled(this));android.content.res.ColorStateList tint=new android.content.res.ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[]{}},new int[]{ui.accentText,ui.secondary});boot.setThumbTintList(tint);boot.setTrackTintList(tint);boot.setOnCheckedChangeListener((v,checked)->BootStarter.setEnabled(this,checked));card.addView(boot);
+        Switch boot=new Switch(this);boot.setText("Start bridge after reboot");boot.setTextColor(ui.foreground);boot.setTextSize(14);boot.setMinHeight(ui.dp(42));boot.setChecked(BootStarter.isEnabled(this));ui.styleToggle(boot);boot.setOnCheckedChangeListener((v,checked)->BootStarter.setEnabled(this,checked));card.addView(boot);
         status=ui.note("");status.setVisibility(View.GONE);page.addView(status);ui.space(page,10);
         advanced=ui.card();page.addView(advanced);advancedBody=ui.column();boolean expanded=saved!=null&&saved.getBoolean("advanced_expanded",false);advanced.addView(ui.sectionHeader("Advanced",advancedBody,expanded,null),new LinearLayout.LayoutParams(-1,ui.dp(48)));advanced.addView(advancedBody);
         action(advancedBody,"Install/Update Components","Install the bundled bridge or update existing components.",()->AppRuntime.setup(this));
@@ -43,10 +43,10 @@ public final class BridgeActivity extends BridgeScreen {
             LinearLayout.LayoutParams rowParams=new LinearLayout.LayoutParams(-1,-2);rowParams.bottomMargin=ui.dp(8);page.addView(toolsRow,rowParams);
         }
         LinearLayout item=ui.column();item.setPadding(ui.dp(3),0,ui.dp(3),0);
-        Button button=ui.button(label,false);button.setBackgroundTintList(null);button.setBackground(ui.shape(ui.surface,24));
-        button.setTextSize(13);button.setMinHeight(0);button.setMinimumHeight(0);button.setMinWidth(0);button.setMinimumWidth(0);
+        Button button=ui.button(label,false);button.setBackgroundTintList(null);button.setBackground(ui.shape(ui.panel,24));
+        button.setTextSize(14);button.setMinHeight(0);button.setMinimumHeight(0);button.setMinWidth(0);button.setMinimumWidth(0);
         button.setPadding(ui.dp(8),0,ui.dp(8),0);button.setMaxLines(2);button.setGravity(android.view.Gravity.CENTER);
-        item.addView(button,new LinearLayout.LayoutParams(-1,ui.dp(40)));TextView note=ui.note(description);note.setTextSize(12);note.setPadding(ui.dp(6),ui.dp(4),ui.dp(6),0);item.addView(note);LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(0,-2,1);toolsRow.addView(item,params);
+        item.addView(button,new LinearLayout.LayoutParams(-1,ui.dp(44)));TextView note=ui.note(description);note.setTextSize(12);note.setPadding(ui.dp(6),ui.dp(4),ui.dp(6),0);item.addView(note);LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(0,-2,1);toolsRow.addView(item,params);
         if(toolsRow.getChildCount()==1){
             // Reserve the second column even when the final row has only one action.
             View spacer=new View(this);spacer.setTag("tool-spacer");LinearLayout.LayoutParams blank=new LinearLayout.LayoutParams(0,1,1);toolsRow.addView(spacer,blank);

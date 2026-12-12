@@ -39,7 +39,7 @@ public final class DiagnosticsActivity extends BridgeScreen implements InputMana
         super.onCreate(saved);
         landscape=getResources().getConfiguration().orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE;
         accent=ui.accent;foreground=ui.foreground;
-        LinearLayout page=new LinearLayout(this);page.setOrientation(1);page.setPadding(dp(16),dp(12),dp(16),dp(16));
+        LinearLayout page=new LinearLayout(this);page.setOrientation(1);page.setPadding(dp(22),dp(16),dp(22),dp(12));
         controllerHeading=text(page,"No Controller Selected",20);
         chooser=new Spinner(this);page.addView(chooser);
         chooser.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){

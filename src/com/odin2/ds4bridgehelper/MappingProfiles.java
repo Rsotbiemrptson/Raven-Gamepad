@@ -16,6 +16,7 @@ final class MappingProfiles {
         }
     }
     static final Profile[] SUPPORTED={
+        new Profile("odin3-raven-197-api1","Odin 3 (Raven 197)","com.odin.mapping","com.ro.mapping.service.ApiService",MODERN,"3.0-raven.197.correction-api.1",37,38),
         new Profile("odin2-modern","Odin 2 (modern)","com.odin2.touchmapping","com.ro.mapping.service.ApiService",MODERN,null,34,35),
         new Profile("odin2-legacy","Odin 2 (legacy)","com.odin2.touchmapping","com.odin2.touchmapping.service.ApiService",OLD,null,33,34),
         new Profile("odin3-20260429","Odin 3 (April 2026)","com.odin.mapping","com.ro.mapping.service.ApiService",MODERN,"3.0(20260429_153600)",37,38),
@@ -26,6 +27,13 @@ final class MappingProfiles {
         new Profile("rp6-20260615-diagnostic","Retroid RP6 (diagnostic only)","com.rp.mapping","com.ro.mapping.service.ApiService",MODERN,"3.0(20260615_164638)",37,38)
     };
     static Profile byId(String id){for(Profile p:SUPPORTED)if(p.id.equals(id))return p;return null;}
+    /** Firmware updates may replace a saved owner's version, never its endpoint. */
+    static Profile forSavedVersion(Profile saved,String actual){
+        if(saved==null)return null;
+        if(saved.supportsVersion(actual))return saved;
+        for(Profile p:SUPPORTED)if(p.pkg.equals(saved.pkg)&&p.service.equals(saved.service)&&p.descriptor.equals(saved.descriptor)&&p.supportsVersion(actual))return p;
+        return null;
+    }
     static Profile byComponent(String pkg,String service){for(Profile p:SUPPORTED)if(p.pkg.equals(pkg)&&p.service.equals(service))return p;return null;}
     private MappingProfiles(){}
 }

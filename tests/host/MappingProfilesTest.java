@@ -14,6 +14,15 @@ public final class MappingProfilesTest {
         MappingProfiles.Profile newer=MappingProfiles.byId("odin3-20260429");
         check(newer.listCode==37&&newer.changeCode==38,"New Odin3 codes must not use old transactions");
         newer.verify("3.0(20260429_153600)",MappingProfiles.MODERN);
+        MappingProfiles.Profile raven=MappingProfiles.byId("odin3-raven-197-api1");
+        check(raven.listCode==37&&raven.changeCode==38,"Raven 197 exclusion codes");
+        raven.verify("3.0-raven.197.correction-api.1",MappingProfiles.MODERN);
+        check(MappingProfiles.forSavedVersion(odin3,raven.version)==raven,"old saved owner recognizes verified Raven update");
+        check(MappingProfiles.forSavedVersion(raven,odin3.version)==odin3,"verified stock rollback recognizes old protocol");
+        check(MappingProfiles.forSavedVersion(raven,newer.version)==newer,"verified April protocol retained");
+        check(MappingProfiles.forSavedVersion(raven,"unknown")==null,"unknown firmware update rejected");
+        check(MappingProfiles.forSavedVersion(old,raven.version)!=raven,"saved owner never changes endpoints");
+        check(MappingProfiles.forSavedVersion(null,raven.version)==null,"unknown owner never migrates");
         rejects(()->newer.verify("3.0(20251128_112846)",MappingProfiles.MODERN));
         rejects(()->odin3.verify("3.0(unknown)",MappingProfiles.MODERN));
         rejects(()->odin3.verify("3.0(20251128_112846)",MappingProfiles.OLD));
