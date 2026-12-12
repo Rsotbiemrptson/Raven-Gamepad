@@ -1,7 +1,7 @@
 # Release status
 
-Current: **0.17.5**, code **71**, December 12, 2026. Package and signing identity are unchanged.
+Current: **1.7.7**, code **76**, December 12, 2026. Package and signing identity are unchanged.
 
-Odin 3 Remote Play gameplay and automatic startup after reboot passed on the accepted preview; final payload equivalence and in-place installation were verified. See [Testing](docs/TESTING.md) for precise scope and hardware limits. Existing Odin 2 support remains; no new Odin 2 hardware test is claimed for this release.
+Owner accepted the installed visual update on Odin 3. This release includes the approved Raven icon and the revised navigation, Enabled filter and picker styling. See [Testing](docs/TESTING.md) for exact acceptance scope. No gameplay or reboot tests were repeated for this visual update; prior controller acceptance remains applicable.
 
-The movable/split touchpad experiment remains paused in a separate local source tree and APK. It is not included in this release. Retroid remains diagnostic-only. Battery impact has not been measured.
+The touchpad experiment remains paused in a separate local source tree and APK and is not included. Retroid remains diagnostic-only. Existing independent uncommitted development work was not included in this release.

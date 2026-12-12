@@ -2,13 +2,13 @@
 
 ## Apps and navigation
 
-The **Apps** list shows installed apps with their icon, name and package ID. Switch an app on to forward controller input to it. Changes save immediately. Use **System apps** beside search to include system apps. **Enabled** shows selected apps, including selected system apps. The three-dot menu contains **Settings**, **About**, and **Report an issue**.
+The **Apps** list shows installed apps with their icon, name and package ID. Switch an app on to forward controller input to it. Changes save immediately. Use **System apps** beside search to include system apps. The **Enabled** toggle filters to selected apps and combines with the System apps toggle. Landscape order is Search, Enabled, System apps; in compact portrait the toggles move beneath search. The three-dot menu contains **Settings**, **About**, and **Report an issue**.
 
-Apps and Enabled are the main tabs. Settings reveals Appearance, Bridge controls, Controller mapping and Diagnostics beneath it in landscape (bottom tabs in portrait). Apps stays available and hides the settings tabs when selected. The same sidebar/header stay attached while only the right pane changes.
+Apps, Bridge controls, Controller mapping and Diagnostics are always visible sidebar tabs. Enabled is a filter beside search rather than a tab. Settings opens appearance controls; there is no Appearance sidebar tab. The same sidebar/header stay attached while only the right pane changes.
 
 ## Appearance
 
-Use the Dark mode switch or check Follow system to disable manual theme selection. Accent color opens a hue/saturation wheel, RGB sliders and numeric fields, hex input and six presets: Backup green, App Control red, System Control orange, Boot Animation gold, Stick Control purple, and reserved cyan `#00BCD4`. **Apply** saves, **Cancel** preserves the saved color, and **Default** previews Gamepad blue `#0070CC` until Apply. Text contrast adjusts for readability. Sidebar/card colors follow Raven Backup; the icon has a solid background.
+Use the Dark mode switch or check Follow system to disable manual theme selection. Accent color opens a hue/saturation wheel, RGB sliders and numeric fields, hex input and six presets: Backup green, App Control red, System Control orange, Boot Animation gold, Stick Control purple, and reserved cyan `#00BCD4`. Preset circles have no surrounding tile; Cancel, Default and Apply are text-only, with Apply in the accent color. **Apply** saves, **Cancel** preserves the saved color, and **Default** previews Gamepad blue `#0070CC` until Apply. Text contrast adjusts for readability. Sidebar/card colors follow Raven Backup; the icon has a solid background.
 
 ## Bridge controls
 

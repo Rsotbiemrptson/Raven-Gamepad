@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.7.7 - 2026-12-12
+
+- Adopt the approved shared Raven icon with the fixed solid rounded background, blue bottom feather and gamepad symbol.
+- Keep Apps, Bridge controls, Controller mapping and Diagnostics visible in the sidebar; access Appearance only through Settings.
+- Replace the Enabled tab with a filter. Landscape order is Search, Enabled, System apps; compact portrait wraps the filters below search.
+- Show bare color preset circles and text-only Cancel, Default and Apply picker actions.
+- Keep the existing bridge and controller integrations unchanged; touchpad work remains paused and excluded.
+
+Version naming follows the owner's requested 1.7.x sequence. The earlier 1.7.6 visual previews were not published as GitHub releases.
+
 ## 0.17.5 - 2026-12-12
 
 - Match the December Raven visual standard: full-height sidebar in both orientations, shared card surfaces, rounded overflow menu and compact About/license layouts.

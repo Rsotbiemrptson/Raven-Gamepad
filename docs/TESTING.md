@@ -1,5 +1,11 @@
 # Testing
 
+## 1.7.7 visual acceptance — 2026-12-12
+
+The exact signed 1.7.7 APK (code 76, SHA256 FD41CDCFC3C5484DF4A4FAF72F548803FE64E7B17E072C5DF8E0548B9257E6EF) was installed in place and opened on Odin 3. The owner accepted it for publication after visual review. The icon follows the approved shared master: all pixels outside the feather and central symbol area match the approved preview, corner alpha is unchanged, and packaged visible pixels/alpha match the source. Sidebar, About, launcher and README use the same identity.
+
+The 1.7.6/1.7.7 changes are presentation and list-filter changes. Per the owner's direction, gameplay and reboot tests were not repeated. Existing controller code/runtime retains the 0.17.5 baseline, whose Remote Play controls and automatic startup after reboot passed on Odin 3. This release does not claim fresh Odin 2, Retroid, portrait-device or full shared-checklist acceptance. Touchpad work remains paused and excluded.
+
 ## 0.17.5 acceptance — 2026-12-12
 
 The owner accepted 0.17.5-test5 (code 70) on Odin 3 / Android 15 / Raven firmware 1.0.0.197 with mapping 3.0-raven.197.correction-api.1. All Remote Play controls worked before and after reboot. Without opening Gamepad after unlock, startup logs confirmed the boot launcher and verified mapping exclusion; the supervisor and managed native bridge were running. Opening Remote Play created Raven Gamepad with Sony 054c:09cc identity. Startup was enabled, Xbox physical mode was selected, and Remote Play was the selected target.

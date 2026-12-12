@@ -50,7 +50,7 @@ public final class AppearanceActivity extends BridgeScreen {
             numbers[i].addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int a,int c,int after){}public void onTextChanged(CharSequence s,int a,int before,int count){if(updating[0])return;try{int value=Integer.parseInt(s.toString());if(value>255){numbers[channel].setError("0 to 255");return;}int[] values={Color.red(wheel.color()),Color.green(wheel.color()),Color.blue(wheel.color())};values[channel]=value;wheel.setColor(Color.rgb(values[0],values[1],values[2]));}catch(NumberFormatException ignored){}}public void afterTextChanged(Editable e){}});
         }
         wheel.setColor(ui.accent);
-        LinearLayout actions=new LinearLayout(this);actions.setGravity(Gravity.CENTER_VERTICAL);Button cancel=ui.button("Cancel",false),defaults=ui.button("Default",false),apply=ui.button("Apply",true);
+        LinearLayout actions=new LinearLayout(this);actions.setGravity(Gravity.CENTER_VERTICAL);Button cancel=pickerAction("Cancel",false),defaults=pickerAction("Default",false),apply=pickerAction("Apply",true);
         actions.addView(cancel,new LinearLayout.LayoutParams(ui.dp(88),ui.dp(44)));actions.addView(new View(this),new LinearLayout.LayoutParams(0,1,1));LinearLayout.LayoutParams defaultLayout=new LinearLayout.LayoutParams(ui.dp(88),ui.dp(44));defaultLayout.leftMargin=ui.dp(4);actions.addView(defaults,defaultLayout);LinearLayout.LayoutParams applyLayout=new LinearLayout.LayoutParams(ui.dp(88),ui.dp(44));applyLayout.leftMargin=ui.dp(4);actions.addView(apply,applyLayout);layout.addView(actions);
         ScrollView scroll=new ScrollView(this);scroll.addView(layout);AlertDialog popup=ui.dialog().setTitle("Accent color").setView(scroll).create();layout.setFocusableInTouchMode(true);layout.requestFocus();popup.show();popup.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN|WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);popup.getWindow().setLayout(Math.min(getResources().getDisplayMetrics().widthPixels-ui.dp(40),ui.dp(600)),-2);
         cancel.setOnClickListener(v->popup.dismiss());defaults.setOnClickListener(v->wheel.setColor(0xff0070cc));
@@ -58,6 +58,9 @@ public final class AppearanceActivity extends BridgeScreen {
     }
     private Button colorPreset(int color,Runnable action){
         Button preset=new Button(this){final android.graphics.Paint paint=new android.graphics.Paint(3);@Override protected void onDraw(android.graphics.Canvas canvas){super.onDraw(canvas);paint.setColor(color);float radius=Math.max(0,Math.min(ui.dp(16),Math.min(getWidth(),getHeight())/2f-ui.dp(4)));canvas.drawCircle(getWidth()/2f,getHeight()/2f,radius,paint);}};
-        preset.setText("");preset.setBackground(ui.shape(ui.panel,24));preset.setStateListAnimator(null);preset.setElevation(0);preset.setMinHeight(0);preset.setMinimumHeight(0);preset.setMinWidth(0);preset.setMinimumWidth(0);preset.setPadding(0,0,0,0);preset.setOnClickListener(v->action.run());return preset;
+        preset.setText("");preset.setBackgroundTintList(null);preset.setBackground(null);preset.setStateListAnimator(null);preset.setElevation(0);preset.setMinHeight(0);preset.setMinimumHeight(0);preset.setMinWidth(0);preset.setMinimumWidth(0);preset.setPadding(0,0,0,0);preset.setOnClickListener(v->action.run());return preset;
+    }
+    private Button pickerAction(String label,boolean accent){
+        Button action=ui.button(label,false);action.setBackgroundTintList(null);action.setBackground(null);action.setStateListAnimator(null);action.setElevation(0);action.setTextColor(accent?ui.accent:ui.foreground);return action;
     }
 }

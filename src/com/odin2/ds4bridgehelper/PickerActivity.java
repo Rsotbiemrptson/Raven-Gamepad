@@ -23,7 +23,7 @@ public class PickerActivity extends ActivityGroup {
     private BaseAdapter adapter;
     private TextView status;
     private EditText search;
-    private Switch systemApps;
+    private Switch systemApps,enabledApps;
     private boolean enabledOnly;
     private int foreground, secondary, background, accent;
     private int appliedTheme;
@@ -88,7 +88,7 @@ public class PickerActivity extends ActivityGroup {
         boolean wide=getResources().getConfiguration().orientation==Configuration.ORIENTATION_LANDSCAPE;
 
         LinearLayout names=ui.column();
-        TextView title=ui.heading(enabledOnly ? "Enabled" : "Apps");paneTitle=title;title.setPadding(0,0,0,0);names.addView(title);header.addView(names,new LinearLayout.LayoutParams(0,-2,1));
+        TextView title=ui.heading("Apps");paneTitle=title;title.setPadding(0,0,0,0);names.addView(title);header.addView(names,new LinearLayout.LayoutParams(0,-2,1));
         Button more=ui.overflow();more.setOnClickListener(v->showOptions(more));header.addView(more,new LinearLayout.LayoutParams(dp(48),dp(44)));
         LinearLayout content=ui.column();content.setPadding(dp(22),dp(4),dp(22),dp(12));page.addView(content,new LinearLayout.LayoutParams(-1,0,1));
         content.addView(ui.note("Choose which apps receive your virtual controller input."));
@@ -96,6 +96,9 @@ public class PickerActivity extends ActivityGroup {
         LinearLayout controls = new LinearLayout(this);
         controls.setGravity(Gravity.CENTER_VERTICAL);
         controls.setPadding(0,dp(4),0,dp(4));
+        enabledApps=accentSwitch();enabledApps.setText("Enabled");enabledApps.setTextColor(foreground);enabledApps.setTextSize(12);enabledApps.setSwitchPadding(dp(8));enabledApps.setBackground(ui.shape(ui.surface,24));enabledApps.setPadding(dp(12),dp(6),dp(12),dp(6));enabledApps.setContentDescription("Show enabled apps");enabledApps.setChecked(enabledOnly);
+        enabledApps.setOnCheckedChangeListener((button,checked)->{enabledOnly=checked;filterChoices();});
+        LinearLayout.LayoutParams enabledParams=new LinearLayout.LayoutParams(-2,dp(44));enabledParams.setMarginStart(dp(8));
         search = new EditText(this);
         search.setSingleLine(true); search.setHint("Search apps or package IDs");
         search.setTextColor(foreground); search.setHintTextColor(secondary);
@@ -103,6 +106,7 @@ public class PickerActivity extends ActivityGroup {
         if(android.os.Build.VERSION.SDK_INT>=29){android.graphics.drawable.GradientDrawable cursor=ui.shape(ui.accentText,1);cursor.setSize(dp(2),dp(22));search.setTextCursorDrawable(cursor);}
         Drawable searchIcon=getDrawable(android.R.drawable.ic_menu_search).mutate();searchIcon.setTint(secondary);searchIcon.setBounds(0,0,dp(20),dp(20));search.setCompoundDrawables(searchIcon,null,null,null);search.setCompoundDrawablePadding(dp(8));
         controls.addView(search, new LinearLayout.LayoutParams(0, dp(44), 1));
+        if(wide)controls.addView(enabledApps,enabledParams);
         systemApps = accentSwitch();
         systemApps.setText("System apps");
         systemApps.setTextColor(foreground);
@@ -118,8 +122,9 @@ public class PickerActivity extends ActivityGroup {
         });
         LinearLayout.LayoutParams toggleParams = new LinearLayout.LayoutParams(-2, dp(44));
         toggleParams.setMarginStart(dp(8));
-        controls.addView(systemApps, toggleParams);
+        if(wide)controls.addView(systemApps,toggleParams);
         content.addView(controls);
+        if(!wide){LinearLayout filters=new LinearLayout(this);filters.setGravity(Gravity.END);filters.addView(enabledApps,enabledParams);filters.addView(systemApps,toggleParams);content.addView(filters);}
         search.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) { filterChoices(); }
@@ -166,7 +171,8 @@ public class PickerActivity extends ActivityGroup {
     private void showApps(boolean onlyEnabled) {
         enabledOnly = onlyEnabled;
         if (activeType != PickerActivity.class) swapPane(PickerActivity.class);
-        paneTitle.setText(enabledOnly ? "Enabled" : "Apps");
+        paneTitle.setText("Apps");
+        if(enabledApps.isChecked()!=enabledOnly)enabledApps.setChecked(enabledOnly);
         filterChoices();
 
         RavenShell.select(shellRoot, ui, PickerActivity.class);
@@ -174,7 +180,7 @@ public class PickerActivity extends ActivityGroup {
 
     void openPane(Class<?> type){
         if (type == PickerActivity.class) {
-            openApps(false);
+            openApps(enabledOnly);
             return;
         }
         if(activeType==type)return;
@@ -184,7 +190,7 @@ public class PickerActivity extends ActivityGroup {
         ((android.view.inputmethod.InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(search.getWindowToken(),0);
         pane.removeAllViews();if(activeChild!=null)getLocalActivityManager().destroyActivity(activeType.getName(),true);
         activeChild=null;activeType=type;
-        if(type==PickerActivity.class){pane.addView(appsPage,new FrameLayout.LayoutParams(-1,-1));paneTitle.setText(enabledOnly ? "Enabled" : "Apps");filterChoices();}
+        if(type==PickerActivity.class){pane.addView(appsPage,new FrameLayout.LayoutParams(-1,-1));paneTitle.setText("Apps");filterChoices();}
         else{
             Intent intent=new Intent(this,type);if(pendingPaneState!=null){intent.putExtra("pane_state",pendingPaneState);pendingPaneState=null;}
             android.view.Window window=getLocalActivityManager().startActivity(type.getName(),intent);
@@ -283,10 +289,11 @@ public class PickerActivity extends ActivityGroup {
         if (adapter == null || search == null) return;
         String needle = search.getText().toString().toLowerCase(Locale.ROOT);
         boolean showSystem = getPreferences(MODE_PRIVATE).getBoolean("show_system", false);
-        systemApps.setVisibility(enabledOnly ? View.GONE : View.VISIBLE);
+        systemApps.setVisibility(View.VISIBLE);
         visible.clear();
         for (Choice c : choices) {
-            if (enabledOnly ? !selected.contains(c.pkg) : !showSystem && c.system) continue;
+            if (enabledOnly && !selected.contains(c.pkg)) continue;
+            if (!showSystem && c.system) continue;
             if (c.label.toLowerCase(Locale.ROOT).contains(needle)
                     || c.pkg.toLowerCase(Locale.ROOT).contains(needle)) visible.add(c);
         }
@@ -296,7 +303,7 @@ public class PickerActivity extends ActivityGroup {
         if (visible.isEmpty() && search.getText().length() > 0) {
             status.setText("No matching apps | " + selected.size() + " selected");
         } else if (visible.isEmpty() && enabledOnly) {
-            status.setText("No enabled apps | Select apps in the Apps tab");
+            status.setText("No enabled apps shown | Turn off Enabled to choose apps");
         } else if (visible.isEmpty()
                 && !getPreferences(MODE_PRIVATE).getBoolean("show_system", false)) {
             status.setText("No user apps installed | Turn on System apps");
