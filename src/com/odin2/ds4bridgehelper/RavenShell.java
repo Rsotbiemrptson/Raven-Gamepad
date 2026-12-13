@@ -1,7 +1,6 @@
 package com.odin2.ds4bridgehelper;
 
 import android.app.Activity;
-import android.content.res.Configuration;
 import android.graphics.Typeface;
 import android.view.*;
 import android.widget.*;
@@ -26,18 +25,20 @@ final class RavenShell {
     }
 
     static View wrap(Activity activity,SettingsUi ui,View page,int selected,Navigate navigate){
-        boolean wide=activity.getResources().getConfiguration().orientation==Configuration.ORIENTATION_LANDSCAPE;
+        float fontScale=activity.getResources().getConfiguration().fontScale;
+        int titleWidth=Math.max(96,(int)Math.ceil((83.31*fontScale+8)/8)*8);
+        int sidebarWidth=72+titleWidth;
         LinearLayout root=new LinearLayout(activity);root.setOrientation(0);root.setBackgroundColor(ui.background);
         LinearLayout nav=new LinearLayout(activity);nav.setOrientation(1);nav.setGravity(Gravity.TOP);nav.setPadding(ui.dp(12),ui.dp(16),ui.dp(12),ui.dp(12));nav.setBackgroundColor(ui.surface);nav.setTag("raven-navigation");nav.setContentDescription("App navigation");
-        LinearLayout brand=new LinearLayout(activity);brand.setOrientation(wide?0:1);brand.setGravity(wide?Gravity.CENTER_VERTICAL:Gravity.START);brand.addView(ui.logo(),new LinearLayout.LayoutParams(ui.dp(40),ui.dp(40)));
-        TextView title=ui.text("Raven Gamepad",wide?18:16);title.setTypeface(null,Typeface.BOLD);title.setMaxLines(3);title.setPadding(wide?ui.dp(6):0,wide?0:ui.dp(6),0,0);brand.addView(title,wide?new LinearLayout.LayoutParams(0,-2,1):new LinearLayout.LayoutParams(-1,-2));nav.addView(brand,new LinearLayout.LayoutParams(-1,-2));ui.space(nav,24);
+        LinearLayout brand=new LinearLayout(activity);brand.setOrientation(LinearLayout.HORIZONTAL);brand.setGravity(Gravity.CENTER_VERTICAL);brand.setMinimumHeight(ui.dp(Math.max(72,Math.round(72*fontScale))));brand.setTag("raven-brand");brand.addView(ui.logo(),new LinearLayout.LayoutParams(ui.dp(40),ui.dp(40)));
+        TextView title=ui.text("Raven\nGamepad",18);title.setTypeface(Typeface.create("sans-serif",Typeface.BOLD));title.setMaxLines(3);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);title.setIncludeFontPadding(false);title.setLineHeight(Math.round(android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP,24,activity.getResources().getDisplayMetrics())));title.setPadding(0,0,0,0);title.setTag("raven-brand-title");LinearLayout.LayoutParams titleParams=new LinearLayout.LayoutParams(ui.dp(titleWidth),-2);titleParams.setMarginStart(ui.dp(8));brand.addView(title,titleParams);nav.addView(brand,new LinearLayout.LayoutParams(-1,-2));ui.space(nav,24);
         String[] names={"Apps","Bridge controls","Controller mapping","Diagnostics"};
         Class<?>[] screens={PickerActivity.class,BridgeActivity.class,MappingActivity.class,DiagnosticsActivity.class};
         for(int i=0;i<names.length;i++){
             final Class<?> target=screens[i];Button tab=ui.button(names[i],false);tab.setTag(target);tab.setContentDescription("Navigate: "+names[i]);tab.setPadding(ui.dp(6),ui.dp(8),ui.dp(6),ui.dp(8));tab.setTextSize(14);tab.setOnClickListener(v->navigate.open(target));
             LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(-1,ui.dp(48));params.bottomMargin=ui.dp(8);nav.addView(tab,params);
         }
-        root.addView(nav,new LinearLayout.LayoutParams(ui.dp(wide?148:112),-1));root.addView(page,new LinearLayout.LayoutParams(0,-1,1));
+        root.addView(nav,new LinearLayout.LayoutParams(ui.dp(sidebarWidth),-1));root.addView(page,new LinearLayout.LayoutParams(0,-1,1));
         root.setOnApplyWindowInsetsListener((view, insets) -> {
             int left, top, right, bottom, keyboard = 0;
             if (android.os.Build.VERSION.SDK_INT >= 30) {
@@ -52,7 +53,7 @@ final class RavenShell {
                 bottom = insets.getSystemWindowInsetBottom();
             }
             nav.setPadding(ui.dp(12)+left,ui.dp(16)+top,ui.dp(12),ui.dp(12)+bottom);
-            ViewGroup.LayoutParams navParams=nav.getLayoutParams();navParams.width=ui.dp(wide?148:112)+left;nav.setLayoutParams(navParams);
+            ViewGroup.LayoutParams navParams=nav.getLayoutParams();navParams.width=ui.dp(sidebarWidth)+left;nav.setLayoutParams(navParams);
             page.setPadding(0,top,right,Math.max(bottom,keyboard));
             return android.os.Build.VERSION.SDK_INT >= 30
                     ? WindowInsets.CONSUMED : insets.consumeSystemWindowInsets();

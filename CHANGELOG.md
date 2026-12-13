@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7.9 - 2026-12-13
+
+- Use the shared 168 dp sidebar width in portrait and landscape.
+- Put the transparent 40 dp icon left of the Raven / Gamepad title, with an 8 dp gap and 96 dp title column.
+- Use bold 18 sp Roboto, 24 sp line height and a common 72 dp brand-row minimum.
+- Apply the shared family-wide accessibility font-scaling formula and retain safe system-bar insets.
+- Preserve controller behavior and settings; the separate touchpad experiment remains paused.
+
 ## 1.7.7 - 2026-12-12
 
 - Adopt the approved shared Raven icon with the fixed solid rounded background, blue bottom feather and gamepad symbol.

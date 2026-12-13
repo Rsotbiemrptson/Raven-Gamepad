@@ -1,5 +1,13 @@
 # Testing
 
+## 1.7.9 shared sidebar update — 2026-12-13
+
+Built, signed, aligned and installed in place on Odin 3 as code 78. The change is limited to sidebar layout and version metadata. The owner authorized rebuild/install/publication for the shared visual update; no gameplay or reboot test was performed. At publication time another Raven app was using the device UI, so Gamepad did not take control for an orientation/theme test.
+
+The implemented shared dimensions are 168 dp before safe edge inset, a 40 dp transparent icon left of an 8 dp gap and 96 dp title column, 18 sp bold sans-serif/Roboto title with explicit Raven / Gamepad breaks, 24 sp line height and minimum 72 dp brand row. Accessibility sizing follows the common maximum-line formula rather than measuring only Gamepad's name. Full-height background and system-bar/cutout/IME insets remain. Actual Android title fit, Light/Dark and portrait/landscape visual inspection are recorded as **not checked** for this exact build. No blanket shared-checklist compliance is claimed.
+
+Publication uses the owner's visual-only testing waiver. Existing controller acceptance is historical, not newly established by this install. Touchpad remains paused and excluded.
+
 ## 1.7.7 visual acceptance — 2026-12-12
 
 The exact signed 1.7.7 APK (code 76, SHA256 FD41CDCFC3C5484DF4A4FAF72F548803FE64E7B17E072C5DF8E0548B9257E6EF) was installed in place and opened on Odin 3. The owner accepted it for publication after visual review. The icon follows the approved shared master: all pixels outside the feather and central symbol area match the approved preview, corner alpha is unchanged, and packaged visible pixels/alpha match the source. Sidebar, About, launcher and README use the same identity.

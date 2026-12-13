@@ -4,7 +4,7 @@
 
 The **Apps** list shows installed apps with their icon, name and package ID. Switch an app on to forward controller input to it. Changes save immediately. Use **System apps** beside search to include system apps. The **Enabled** toggle filters to selected apps and combines with the System apps toggle. Landscape order is Search, Enabled, System apps; in compact portrait the toggles move beneath search. The three-dot menu contains **Settings**, **About**, and **Report an issue**.
 
-Apps, Bridge controls, Controller mapping and Diagnostics are always visible sidebar tabs. Enabled is a filter beside search rather than a tab. Settings opens appearance controls; there is no Appearance sidebar tab. The same sidebar/header stay attached while only the right pane changes.
+Apps, Bridge controls, Controller mapping and Diagnostics are always visible sidebar tabs. Enabled is a filter beside search rather than a tab. Settings opens appearance controls; there is no Appearance sidebar tab. The same sidebar/header stay attached while only the right pane changes. Sidebar width is shared at 168 dp in portrait and landscape before safe edge insets; the transparent icon sits left of the two-line Raven / Gamepad title. Larger text uses the common family-wide width calculation.
 
 ## Appearance
 
