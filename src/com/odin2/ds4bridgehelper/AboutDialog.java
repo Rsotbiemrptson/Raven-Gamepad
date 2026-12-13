@@ -21,7 +21,7 @@ final class AboutDialog {
     private AlertDialog.Builder builder(){return ui.dialog();}
     private void show(){
         LinearLayout content=ui.column();content.setPadding(ui.dp(24),ui.dp(8),ui.dp(24),ui.dp(4));
-        ImageView icon=new ImageView(activity);icon.setImageDrawable(activity.getApplicationInfo().loadIcon(activity.getPackageManager()));icon.setContentDescription("Raven Gamepad icon");
+        ImageView icon=ui.logo();
         LinearLayout.LayoutParams iconLayout=new LinearLayout.LayoutParams(ui.dp(72),ui.dp(72));iconLayout.gravity=Gravity.CENTER_HORIZONTAL;content.addView(icon,iconLayout);ui.space(content,8);
         TextView name=text("Raven Gamepad",22,ui.foreground);name.setTypeface(null,Typeface.BOLD);name.setGravity(Gravity.CENTER);content.addView(name,new LinearLayout.LayoutParams(-1,-2));
         String version="";try{version=activity.getPackageManager().getPackageInfo(activity.getPackageName(),0).versionName;}catch(Exception ignored){}

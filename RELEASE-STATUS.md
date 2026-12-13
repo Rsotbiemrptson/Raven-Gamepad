@@ -1,7 +1,7 @@
 # Release status
 
-Current: **1.7.7**, code **76**, December 12, 2026. Package and signing identity are unchanged.
+Current: **1.7.8**, code **77**, December 12, 2026. Package and signing identity are unchanged.
 
-Owner accepted the installed visual update on Odin 3. This release includes the approved Raven icon and the revised navigation, Enabled filter and picker styling. See [Testing](docs/TESTING.md) for exact acceptance scope. No gameplay or reboot tests were repeated for this visual update; prior controller acceptance remains applicable.
+Sidebar and About use transparent approved Raven/gamepad foreground artwork; the launcher retains its solid rounded tile. Installed on Odin 3 and published at the owner's explicit request without a device test round. Build/signature/alignment and static artwork checks passed. No new gameplay, reboot or device-visual acceptance is claimed.
 
-The touchpad experiment remains paused in a separate local source tree and APK and is not included. Retroid remains diagnostic-only. Existing independent uncommitted development work was not included in this release.
+Controller functionality is unchanged. Touchpad work remains paused in its separate local source and APK. Retroid remains diagnostic-only. Separate uncommitted development in the original GitHub checkout is preserved and not included.

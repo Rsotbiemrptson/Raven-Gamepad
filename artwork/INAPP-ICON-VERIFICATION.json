@@ -1,0 +1,14 @@
+{
+  "canvas": [
+    1254,
+    1254
+  ],
+  "defaultFeather": "#0070CC",
+  "foregroundOnly": true,
+  "outsideFeatherAndSymbolUnchanged": true,
+  "fixedSymbolBox": [
+    340,
+    280
+  ],
+  "iconSha256": "214a710f23577c86d6a27c70b403082eaf99e5b3a926b0a2e3d2fecb814d6034"
+}
